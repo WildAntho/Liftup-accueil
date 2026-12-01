@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  /* Identité LiftUp, d'après l'application */
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe8fe;
+  --color-brand-200: #bfd5fe;
+  --color-brand-400: #60a0fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+
+  --color-ink: #1f1f1f;
+  --color-muted: #52525b;
+  --color-line: #e4e4e7;
+  --color-surface: #f5f6f8;
+
+  --color-premium-400: #c084fc;
+  --color-premium-500: #a855f7;
+  --color-premium-600: #9333ea;
+
+  --color-success-50: #ecfdf3;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-peach-50: #fff4ed;
+  --color-peach-100: #ffedd5;
+  --color-peach-200: #fed7aa;
+  --color-peach-300: #fdba8c;
+  --color-peach-400: #fb923c;
+  --color-peach-500: #f97316;
+  --color-peach-600: #ea580c;
+  --color-peach-700: #c2410c;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -8px rgb(16 24 40 / 0.08);
+  --shadow-float: 0 24px 60px -20px rgb(30 58 138 / 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    /* Base légèrement réduite (15 px par défaut), en % pour respecter la taille choisie dans le navigateur. */
+    font-size: 93.75%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Apparition légère au défilement, en CSS uniquement (aucun JavaScript).
+   Désactivée si l'utilisateur préfère réduire les animations, et ignorée par les navigateurs
+   qui ne gèrent pas les animations liées au défilement : le contenu reste alors visible. */
+/* Mouvement uniquement (pas d'opacité) : le texte reste lisible et contrasté à tout moment. */
+@keyframes reveal-up {
+  from {
+    transform: translateY(36px) scale(0.98);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soulignement manuscrit dessiné progressivement */
+@keyframes draw-underline {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.underline-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .underline-draw path {
+    animation: draw-underline 0.9s 0.3s ease-out both;
+  }
+}
+
+/* Quadrillage léger (accueil, et bandes grisées de la partie coachs) */
+.bg-grid,
+.bg-grid-full {
+  background-image:
+    linear-gradient(to right, rgb(16 24 40 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 24 40 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center top;
+}
+
+/* Fondu des fonds quadrillés et à points : les bords restent neutres et le motif
+   apparaît progressivement vers le centre (un masque horizontal croisé avec un masque vertical). */
+.bg-grid,
+.bg-grid-full,
+.bg-dots {
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fade-y, 28%), #000 calc(100% - var(--fade-y, 28%)), transparent);
+  mask-composite: intersect;
+}
+
+/* Grands fonds (accueil, haut de page) : fondu vertical sur une hauteur fixe. */
+.bg-grid {
+  --fade-y: 8rem;
+}
+
+/* Fond à points (bandes grisées de la partie sportifs).
+   Les points couvrent moins de surface qu'un trait : leur teinte est un peu plus marquée
+   pour rendre la même intensité visuelle que le quadrillage. */
+.bg-dots {
+  background-image: radial-gradient(circle, rgb(16 24 40 / 0.14) 1.5px, transparent 1.75px);
+  background-size: 48px 48px;
+  background-position: center top;
 }
