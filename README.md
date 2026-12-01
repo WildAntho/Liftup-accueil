@@ -38,28 +38,4 @@ Ce sont des variables `NEXT_PUBLIC_*` : elles sont intégrées **au moment du bu
 | Captures et textes alternatifs | `src/content/screens.ts` + `public/screens/` |
 | Couleurs, polices, animations | `src/app/globals.css` |
 
-Les captures sont produites par `scripts/prepare-screens.mjs`. Ce script floute les données personnelles (noms, e-mails, photos) et exporte en WebP :
-`node scripts/prepare-screens.mjs <dossier-des-captures-sources>`
 
-## Reste à compléter
-
-- **Logo** : `public/logo-liftup.png` est extrait d'une capture d'écran. Remplace-le par le fichier officiel, en SVG de préférence.
-- **Captures mobiles** : le cadre téléphone affiche des recadrages de captures ordinateur. Remplace-les par de vraies captures mobiles et par des captures côté sportif.
-- **Captures de démonstration** : les données des élèves sont floutées. Des comptes de démonstration seraient plus propres.
-- **Tarifs** (`src/content/pricing.ts`) :
-  - contenu des offres coach : repris de l'écran « Choisis ta formule » de l'application (Starter / Maestro), **à confirmer** ;
-  - offres sportif (Starter / Maestro) : reprises de l'écran « Choisis ta formule » côté sportif ;
-  - mention « Prix TTC / HT » (`src/app/tarifs/page.tsx`).
-- **Mentions légales** : éditeur, forme juridique, SIREN, TVA, contact, directeur de la publication, hébergeur, lien vers les CGU/CGV.
-- **Politique de confidentialité** : responsable du traitement, e-mail de contact, durée de conservation des journaux, lien vers la politique de la plateforme, date de mise à jour.
-
-## Mise en ligne
-
-1. Compléter tous les `[À COMPLÉTER]` (`grep -rn "À COMPLÉTER" src`).
-2. Confirmer l'adresse de production de la plateforme et définir `NEXT_PUBLIC_APP_URL`.
-3. Sur l'hébergeur (par exemple Vercel), définir les variables de production : `NEXT_PUBLIC_SITE_ENV=production` et `NEXT_PUBLIC_SITE_URL=https://liftup-app.fr`. Laisser `staging` sur les environnements de prévisualisation.
-4. Brancher le domaine `liftup-app.fr` et rediriger `www` vers le domaine nu, ou l'inverse, mais rester cohérent avec `NEXT_PUBLIC_SITE_URL`.
-5. Vérifier en ligne : `/robots.txt` (Allow + Sitemap), l'absence de `noindex` dans le code source, `/sitemap.xml` et l'aperçu de partage `/opengraph-image`.
-6. Déclarer le site et le sitemap dans Google Search Console, puis tester les données structurées avec l'outil « Résultats enrichis ».
-7. Avant d'ajouter un outil de mesure d'audience, mettre en place une gestion du consentement et mettre à jour la politique de confidentialité.
-8. Node.js : utiliser une version LTS ≥ 22 (la machine de développement est en 21.7.1).
