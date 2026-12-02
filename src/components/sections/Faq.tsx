@@ -35,7 +35,7 @@ export function Faq({ items }: { items: Item[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(i)}
-                className="flex w-full items-center justify-between gap-4 py-6 text-left text-lg font-semibold"
+                className="flex w-full items-center justify-between gap-4 py-5 text-left text-[0.95rem] font-semibold sm:py-6 sm:text-lg"
               >
                 {item.question}
                 <ChevronDown
@@ -52,7 +52,7 @@ export function Faq({ items }: { items: Item[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-6 leading-relaxed text-muted">{item.answer}</p>
+                <p className="pb-5 text-sm leading-relaxed text-muted sm:pb-6 sm:text-base">{item.answer}</p>
               </div>
             </div>
           </div>

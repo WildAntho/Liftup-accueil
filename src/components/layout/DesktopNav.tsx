@@ -16,7 +16,7 @@ const linkClass = (active: boolean) =>
    after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100
    ${active ? "text-ink after:scale-x-100" : "text-zinc-500 after:scale-x-0"}`;
 
-export const featureGroups = [
+const featureGroups = [
   { title: "Pour les coachs", anchor: "coachs", items: coachFeatures, tone: "brand" as const },
   { title: "Pour les sportifs", anchor: "sportifs", items: athleteFeatures, tone: "peach" as const },
 ];

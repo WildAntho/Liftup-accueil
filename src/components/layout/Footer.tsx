@@ -25,7 +25,7 @@ export function Footer() {
     <footer className="relative isolate mt-auto overflow-clip bg-[#0c0f16] text-white">
       {/* Lueur bleue en haut du bas de page */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-brand-700/35 to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[48rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/30 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none bg-footer-halo absolute left-1/2 top-0 -z-10 h-[34rem] w-[64rem] -translate-x-1/2 -translate-y-1/2" />
 
       <Container className="pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
         <h2 className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl lg:text-5xl">

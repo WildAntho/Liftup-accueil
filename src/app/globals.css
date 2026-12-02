@@ -155,3 +155,37 @@
   background-size: 48px 48px;
   background-position: center top;
 }
+
+/* Halos colorés : des dégradés qui imitent un disque flouté.
+   Ne pas les remplacer par filter: blur() : Safari recalcule un grand flou à chaque rafraîchissement
+   de la zone, ce qui bloque le menu et le défilement sur téléphone. */
+.bg-page-halos {
+  background-image:
+    radial-gradient(
+      circle 31rem at calc(100% - 5rem) 17.5rem,
+      --alpha(var(--color-purple-200) / 41%),
+      --alpha(var(--color-purple-200) / 36%) 25%,
+      --alpha(var(--color-purple-200) / 20%) 50%,
+      --alpha(var(--color-purple-200) / 6%) 75%,
+      --alpha(var(--color-purple-200) / 0%)
+    ),
+    radial-gradient(
+      circle 33rem at 7rem 7rem,
+      --alpha(var(--color-brand-200) / 54%),
+      --alpha(var(--color-brand-200) / 48%) 25%,
+      --alpha(var(--color-brand-200) / 27%) 50%,
+      --alpha(var(--color-brand-200) / 7%) 75%,
+      --alpha(var(--color-brand-200) / 0%)
+    );
+}
+
+.bg-footer-halo {
+  background-image: radial-gradient(
+    closest-side,
+    --alpha(var(--color-brand-500) / 29%),
+    --alpha(var(--color-brand-500) / 25%) 30%,
+    --alpha(var(--color-brand-500) / 14%) 55%,
+    --alpha(var(--color-brand-500) / 4%) 80%,
+    --alpha(var(--color-brand-500) / 0%)
+  );
+}
