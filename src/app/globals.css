@@ -189,3 +189,28 @@
     --alpha(var(--color-brand-500) / 0%)
   );
 }
+
+/* Reflet bleu qui tourne autour du bouton d'inscription (voir GlowButtonLink).
+   Coupé si l'utilisateur réduit les animations : la bordure reste un dégradé fixe. */
+.glow-border {
+  background-image: conic-gradient(
+    var(--color-brand-700),
+    var(--color-brand-500) 25%,
+    var(--color-brand-200) 45%,
+    var(--color-brand-400) 60%,
+    var(--color-brand-600) 80%,
+    var(--color-brand-700)
+  );
+}
+
+@keyframes glow-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow-border {
+    animation: glow-spin 4s linear infinite;
+  }
+}

@@ -1,6 +1,7 @@
 import { ctaLabels } from "@/content/site";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/urls";
 import { ButtonLink } from "../ui/ButtonLink";
+import { GlowButtonLink } from "../ui/GlowButtonLink";
 import { DesktopNav } from "./DesktopNav";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
@@ -20,12 +21,12 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-1">
           <div className="hidden items-center gap-3 transition-[gap] duration-500 ease-out sm:flex group-data-[scrolled=true]/nav:gap-1">
-            <ButtonLink href={LOGIN_URL} variant="subtle" size="md">
+            <ButtonLink href={LOGIN_URL} variant="subtle" size="md" className="lg:min-h-13 lg:px-6">
               {ctaLabels.login}
             </ButtonLink>
-            <ButtonLink href={SIGNUP_URL} size="md">
+            <GlowButtonLink href={SIGNUP_URL} className="lg:min-h-13 lg:px-6">
               {ctaLabels.signup}
-            </ButtonLink>
+            </GlowButtonLink>
           </div>
           <MobileMenu />
         </div>
