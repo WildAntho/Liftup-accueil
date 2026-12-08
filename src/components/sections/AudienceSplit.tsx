@@ -3,6 +3,7 @@ import Link from "next/link";
 import { audiences } from "@/content/home";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
+import { underlineClass } from "../ui/underline";
 
 export function AudienceSplit() {
   return (
@@ -43,8 +44,8 @@ export function AudienceSplit() {
                 </ul>
                 <Link
                   href={a.link.href}
-                  className={`mt-8 inline-flex w-fit items-center gap-2 font-semibold underline-offset-4 hover:underline ${
-                    isCoach ? "text-white" : "text-brand-700"
+                  className={`${underlineClass} mt-8 w-fit gap-2 font-semibold after:scale-x-0 ${
+                    isCoach ? "text-white" : "text-ink"
                   }`}
                 >
                   {a.link.label}

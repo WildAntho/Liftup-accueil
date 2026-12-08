@@ -5,6 +5,7 @@ import { Container } from "../ui/Container";
 import { SectionDecor } from "../ui/SectionDecor";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
+import { underlineClass } from "../ui/underline";
 
 const preview = [
   ...coachFeatures.filter((f) => ["programmation", "suivi", "equipes", "programmes", "messagerie"].includes(f.id)),
@@ -57,7 +58,7 @@ export function FeaturesPreview() {
         <div className="mt-10 text-center">
           <Link
             href="/fonctionnalites"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-white px-6 font-semibold hover:border-ink/30"
+            className={`${underlineClass} gap-1.5 text-[0.9rem] font-semibold text-ink after:scale-x-0 sm:gap-2 sm:text-base`}
           >
             Découvrir toutes les fonctionnalités de LiftUp
             <ArrowRight className="size-4" aria-hidden="true" />

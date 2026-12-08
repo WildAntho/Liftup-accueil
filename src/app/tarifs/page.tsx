@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Accent } from "@/components/ui/Accent";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { underlineClass } from "@/components/ui/underline";
 import { ANNUAL_DISCOUNT_PERCENT, pricingFaq } from "@/content/pricing";
 import { pageMetadata } from "@/lib/seo";
 import { softwareApplicationJsonLd } from "@/lib/structured-data";
@@ -38,7 +39,11 @@ export default function PricingPage() {
         </div>
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted">
           Besoin de voir ce que chaque offre permet ?{" "}
-          <Link href="/fonctionnalites" className="font-semibold text-brand-700 underline underline-offset-4">
+          {/* Lien dans une phrase : un trait gris reste visible au repos, pour le repérer sans survol. */}
+          <Link
+            href="/fonctionnalites"
+            className={`${underlineClass} font-semibold text-ink before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 before:rounded-full before:bg-zinc-300 after:scale-x-0`}
+          >
             Découvre les fonctionnalités de LiftUp
           </Link>
           .

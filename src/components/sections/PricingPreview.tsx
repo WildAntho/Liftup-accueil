@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Accent } from "../ui/Accent";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
+import { underlineClass } from "../ui/underline";
 import { PricingPreviewCards } from "./PricingPreviewCards";
 
 export function PricingPreview() {
@@ -21,7 +22,7 @@ export function PricingPreview() {
         />
         <PricingPreviewCards />
         <div className="mt-12 text-center">
-          <Link href="/tarifs" className="inline-flex items-center gap-2 font-semibold text-brand-700 underline-offset-4 hover:underline">
+          <Link href="/tarifs" className={`${underlineClass} gap-2 font-semibold text-ink after:scale-x-0`}>
             Voir le détail des tarifs coach et sportif
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>

@@ -7,14 +7,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { athleteFeatures, coachFeatures, type Feature } from "@/content/features";
 import { mainNav } from "@/content/site";
 import { Icon } from "../ui/Icon";
+import { underlineClass } from "../ui/underline";
 import { scrollToFeatureOnSamePage } from "./featureNav";
 
-/** Style commun : texte neutre au repos, soulignement au survol et sur la page active. */
+/** Liens de la barre : texte neutre au repos, soulignement au survol et sur la page active. */
 const linkClass = (active: boolean) =>
-  `relative inline-flex items-center gap-1 py-1 text-[0.9rem] font-medium transition-colors
-   after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:rounded-full after:bg-ink
-   after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100
-   ${active ? "text-ink after:scale-x-100" : "text-zinc-500 after:scale-x-0"}`;
+  `${underlineClass} gap-1 text-[0.9rem] font-medium hover:text-ink ${active ? "text-ink after:scale-x-100" : "text-zinc-500 after:scale-x-0"}`;
 
 const featureGroups = [
   { title: "Pour les coachs", anchor: "coachs", items: coachFeatures, tone: "brand" as const },
@@ -174,7 +172,7 @@ function FeaturesMenu({ active }: { active: boolean }) {
             <Link
               href="/fonctionnalites"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+              className={`${underlineClass} mx-3 gap-2 text-[0.9rem] font-medium text-ink after:scale-x-0`}
             >
               Voir toutes les fonctionnalités
               <ArrowRight className="size-4" aria-hidden="true" />
