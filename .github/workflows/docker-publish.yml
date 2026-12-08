@@ -35,3 +35,11 @@ jobs:
             NEXT_PUBLIC_SITE_ENV=${{ secrets.NEXT_PUBLIC_SITE_ENV }}
           tags: |
             ${{ secrets.DOCKER_HUB_USERNAME }}/liftup-accueil:latest
+
+  notify-server:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Notify server
+        run: curl -fsS -X POST "http://${{ secrets.SERVER_IP }}:9000/hooks/${{ secrets.UPDATE_KEY }}"
