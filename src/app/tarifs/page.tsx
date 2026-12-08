@@ -39,11 +39,7 @@ export default function PricingPage() {
         </div>
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted">
           Besoin de voir ce que chaque offre permet ?{" "}
-          {/* Lien dans une phrase : un trait gris reste visible au repos, pour le repérer sans survol. */}
-          <Link
-            href="/fonctionnalites"
-            className={`${underlineClass} font-semibold text-ink before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 before:rounded-full before:bg-zinc-300 after:scale-x-0`}
-          >
+          <Link href="/fonctionnalites" className={`${underlineClass} font-semibold text-ink after:scale-x-0`}>
             Découvre les fonctionnalités de LiftUp
           </Link>
           .
